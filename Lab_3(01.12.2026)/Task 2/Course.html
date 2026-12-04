@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Course Registration Form - RUET</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:"Times New Roman",serif;background:#f2f2f2;margin:0;padding:20px}
+.container{width:210mm;max-width:100%;min-height:297mm;background:white;margin:auto;padding:20mm}
+header{text-align:center;line-height:1.3}
+header p{margin:3px 0}
+header h3{font-size:17px;margin:4px 0}
+header h4{font-size:16px;font-weight:normal;margin:5px 0 25px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;margin-top:25px;font-size:15px}
+.info>label{display:flex;align-items:center;gap:6px}
+.info>label input,.info select{flex:1;min-width:0}
+.full{grid-column:1/-1}
+input,select,textarea{font:14px "Times New Roman",serif;border:0;border-bottom:1px dotted black;background:transparent;padding:3px}
+input:focus,textarea:focus,select:focus{outline:1px solid gray;background:#fafafa}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid gray;padding:5px}
+th{font-weight:normal;text-align:center}
+.courses{table-layout:fixed}
+.courses td{height:29px}
+.courses input{width:100%;border:0}
+.courses input[type=number]{text-align:center}
+textarea{width:100%;height:65px;resize:vertical}
+.signatures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:55px;text-align:center;font-size:13px}
+.signatures input{width:100%;height:25px;margin-bottom:5px;text-align:center}
+.buttons{text-align:center;margin-top:25px}
+button{font:14px "Times New Roman",serif;padding:8px 22px;margin:5px;cursor:pointer}
+@page{size:A4 portrait;margin:0}
+@media print{body{background:white;padding:0}.container{margin:0;padding:15mm 20mm}.buttons{display:none}}
+@media screen and (max-width:800px){.container{padding:25px;min-height:auto}}
+@media screen and (max-width:500px){.info{grid-template-columns:1fr}.signatures{gap:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<p>“Heaven's Light is Our Guide”</p>
+<p>RAJSHAHI UNIVERSITY OF ENGINEERING &amp; TECHNOLOGY, BANGLADESH</p>
+<h4><i><u>Course Registration/Course Adjustment Form</u></i></h4>
+<h3>Department of Electronics &amp; Telecommunication Engineering</h3>
+</header>
+<form action="course-confirm.html" method="get">
+<div class="info">
+<label>Roll No. <input name="roll" pattern="[0-9]{7}" title="Enter exactly 7 digits" required></label>
+<label>Registration No. <input name="registration" required></label>
+<label class="full">Name: <input name="student_name" minlength="3" required></label>
+<label>Email: <input type="email" name="email" required></label>
+<label>Mobile: <input type="tel" name="mobile" pattern="01[0-9]{9}" title="Enter 11 digits starting with 01" required></label>
+<label>Academic Session:
+<select name="session" required>
+<option value="">Select Session</option>
+<option>2021-2022</option>
+<option>2022-2023</option>
+<option>2023-2024</option>
+<option>2024-2025</option>
+<option>2025-2026</option>
+<option>2026-2027</option>
+</select>
+</label>
+<label>Semester:
+<select name="semester" required>
+<option value="">Select Semester</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+</label>
+<div class="full">
+Registration Type:
+<label><input type="radio" name="type" value="Regular" required> Regular</label>
+<label><input type="radio" name="type" value="Backlog/Improvement"> Backlog/Improvement</label>
+</div>
+<div class="full">
+<label>Previous CGPA: <input type="number" name="cgpa" min="0" max="4" step="0.01" style="width:85px"></label>
+</div>
+</div>
+<table>
+<tr>
+<td style="width:23%;height:48px"><label for="backlog">Course No. of<br>Backlog Courses</label></td>
+<td><input id="backlog" name="backlog" style="width:100%"></td>
+</tr>
+</table>
+<p>Courses to be registered in this semester:</p>
+<table class="courses">
+<thead>
+<tr><th style="width:23%">Course No.</th><th style="width:62%">Course Title</th><th style="width:15%">Credit</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><input name="code1" aria-label="Course Code 1"></td>
+<td><input name="title1" aria-label="Course Title 1"></td>
+<td><input type="number" name="credit1" min="0" max="6" step="0.25" aria-label="Credit 1"></td>
+</tr>
+<tr>
+<td><input name="code2" aria-label="Course Code 2"></td>
+<td><input name="title2" aria-label="Course Title 2"></td>
+<td><input type="number" name="credit2" min="0" max="6" step="0.25" aria-label="Credit 2"></td>
+</tr>
+<tr>
+<td><input name="code3" aria-label="Course Code 3"></td>
+<td><input name="title3" aria-label="Course Title 3"></td>
+<td><input type="number" name="credit3" min="0" max="6" step="0.25" aria-label="Credit 3"></td>
+</tr>
+<tr>
+<td><input name="code4" aria-label="Course Code 4"></td>
+<td><input name="title4" aria-label="Course Title 4"></td>
+<td><input type="number" name="credit4" min="0" max="6" step="0.25" aria-label="Credit 4"></td>
+</tr>
+<tr>
+<td><input name="code5" aria-label="Course Code 5"></td>
+<td><input name="title5" aria-label="Course Title 5"></td>
+<td><input type="number" name="credit5" min="0" max="6" step="0.25" aria-label="Credit 5"></td>
+</tr>
+<tr>
+<td><input name="code6" aria-label="Course Code 6"></td>
+<td><input name="title6" aria-label="Course Title 6"></td>
+<td><input type="number" name="credit6" min="0" max="6" step="0.25" aria-label="Credit 6"></td>
+</tr>
+<tr>
+<td><input name="code7" aria-label="Course Code 7"></td>
+<td><input name="title7" aria-label="Course Title 7"></td>
+<td><input type="number" name="credit7" min="0" max="6" step="0.25" aria-label="Credit 7"></td>
+</tr>
+<tr>
+<td><input name="code8" aria-label="Course Code 8"></td>
+<td><input name="title8" aria-label="Course Title 8"></td>
+<td><input type="number" name="credit8" min="0" max="6" step="0.25" aria-label="Credit 8"></td>
+</tr>
+<tr>
+<td><input name="code9" aria-label="Course Code 9"></td>
+<td><input name="title9" aria-label="Course Title 9"></td>
+<td><input type="number" name="credit9" min="0" max="6" step="0.25" aria-label="Credit 9"></td>
+</tr>
+<tr>
+<td><input name="code10" aria-label="Course Code 10"></td>
+<td><input name="title10" aria-label="Course Title 10"></td>
+<td><input type="number" name="credit10" min="0" max="6" step="0.25" aria-label="Credit 10"></td>
+</tr>
+<tr>
+<td><input name="code11" aria-label="Course Code 11"></td>
+<td><input name="title11" aria-label="Course Title 11"></td>
+<td><input type="number" name="credit11" min="0" max="6" step="0.25" aria-label="Credit 11"></td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="2" style="text-align:right"><label for="total">Total Credit of this Semester</label></td>
+<td><input type="number" id="total" name="total" min="0" max="30" step="0.25"></td>
+</tr>
+</tfoot>
+</table>
+<p><label for="comment">Adviser's Comment (if any)</label></p>
+<textarea id="comment" name="comment"></textarea>
+<div class="signatures">
+<label><input name="student_signature">Signature of the Student</label>
+<label><input name="adviser_signature">Signature of the Adviser</label>
+<label><input name="controller_signature">Signature of the Controller</label>
+</div>
+<p style="margin-top:25px"><label>Date: <input type="date" name="date" required></label></p>
+<p>Students are asked to cross out the irrelevant Terms.</p>
+<div class="buttons">
+<button type="submit">Submit Registration</button>
+<button type="reset">Clear Form</button>
+</div>
+</form>
+</div>
+</body>
+</html>

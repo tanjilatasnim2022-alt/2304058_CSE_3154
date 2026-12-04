@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUET Hall Allotment Application Form</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f2f2f2;color:black;font-family:"Times New Roman",serif}
+.page{width:210mm;max-width:100%;min-height:297mm;background:white;margin:auto;padding:18mm 14mm}
+.header{display:grid;grid-template-columns:100px 1fr 110px;gap:10px;align-items:center;text-align:center;margin-bottom:20px}
+.logo img{width:85px;height:85px;object-fit:contain}
+.heading{line-height:1.5}
+.heading h2{font-size:18px;margin:4px 0}
+.heading h3{font-size:16px;margin:4px 0}
+.photo-box{width:110px;height:130px;border:1px solid black;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;font-size:13px}
+.photo-box input{width:100%;font-size:10px;margin-top:8px}
+fieldset{border:1px solid black;margin:14px 0 0;padding:12px;min-width:0}
+legend{font-size:15px;font-weight:bold;padding:0 8px}
+.two-col,.hall-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.field{font-size:14px;margin-bottom:8px}
+.field>label{display:block;margin-bottom:4px}
+input,select,textarea{font:14px "Times New Roman",serif}
+input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=submit]):not([type=reset]):not([type=hidden]),select,textarea{width:100%;padding:5px;border:1px solid #888}
+textarea{height:65px;resize:vertical}
+.full-width{grid-column:1/-1}
+.options{line-height:2;font-size:14px}
+.options label{display:block}
+.options input,.hall-options input{margin:0 5px 0 0}
+.hall-options{gap:8px;margin-top:8px}
+.hall-options label{display:flex;align-items:flex-start}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:8px;font-size:14px}
+caption{text-align:left;font-weight:bold;margin-bottom:8px}
+th,td{border:1px solid black;padding:7px;text-align:center}
+td input{border:none!important;text-align:center}
+.declaration{font-size:14px;line-height:1.7}
+.buttons{text-align:center;margin-top:20px}
+.buttons input{padding:8px 22px;margin:5px;cursor:pointer}
+.note{margin-top:15px;font-size:13px}
+.office-use{margin-top:25px;border-top:2px dashed black;padding-top:12px}
+.office-use h4{text-align:center}
+.office-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;font-size:13px;margin-top:25px}
+.office-grid div{border-top:1px solid black;padding-top:5px}
+@media print{body{background:white;padding:0}.page{margin:0;width:210mm}.buttons{display:none}}
+@media(max-width:600px){body{padding:5px}.page{padding:15px}.header{grid-template-columns:70px 1fr 90px}.logo img{width:65px;height:65px}.photo-box{width:90px}.two-col,.hall-options{grid-template-columns:1fr}.heading h2{font-size:15px}.heading h3{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+<form action="application-confirm.html" method="post" enctype="multipart/form-data">
+<input type="hidden" name="form_version" value="1.0">
+<div class="header">
+<div class="logo">
+<img src="Images/ruet-seeklogo.png" alt="RUET Official Logo">
+</div>
+<div class="heading">
+<p>“Heaven's Light is Our Guide”</p>
+<h2>Rajshahi University of Engineering &amp; Technology</h2>
+<h3>Hall Allotment Application Form</h3>
+<p>Student Welfare / Hall Administration</p>
+</div>
+<div class="photo-box">
+<label for="photo"><b>Passport Size Photo *</b></label>
+<p>(Stamped)</p>
+<input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required>
+</div>
+</div>
+<fieldset>
+<legend>A. Applicant Details</legend>
+<div class="two-col">
+<div class="field">
+<label for="fullname">Full Name *</label>
+<input type="text" id="fullname" name="fullname" minlength="3" required>
+</div>
+<div class="field">
+<label for="roll">Roll Number *</label>
+<input type="text" id="roll" name="roll" pattern="[0-9]{7}" title="Enter exactly 7 digits" required>
+</div>
+<div class="field">
+<label for="department">Department *</label>
+<select id="department" name="department" required>
+<option value="">Select Department</option>
+<option>ETE</option>
+<option>EEE</option>
+<option>CSE</option>
+<option>CE</option>
+<option>ME</option>
+<option>IPE</option>
+<option>URP</option>
+<option>Architecture</option>
+</select>
+</div>
+<div class="field">
+<label for="dob">Date of Birth *</label>
+<input type="date" id="dob" name="dob" min="1990-01-01" max="2008-12-31" required>
+</div>
+<div class="field">
+<label for="mobile">Mobile Number *</label>
+<input type="tel" id="mobile" name="mobile" pattern="01[0-9]{9}" title="Enter 11 digits starting with 01" required>
+</div>
+<div class="field">
+<label for="email">Email Address *</label>
+<input type="email" id="email" name="email" required>
+</div>
+<div class="field">
+<label for="session">Academic Session *</label>
+<select id="session" name="session" required>
+<option value="">Select Session</option>
+<option>2021-2022</option>
+<option>2022-2023</option>
+<option>2023-2024</option>
+<option>2024-2025</option>
+<option>2025-2026</option>
+</select>
+</div>
+<div class="field">
+<div>Registration Type *</div>
+<div class="options">
+<label><input type="radio" name="regtype" value="Regular" required>Regular</label>
+<label><input type="radio" name="regtype" value="Backlog">Backlog</label>
+<label><input type="radio" name="regtype" value="Improvement">Improvement</label>
+</div>
+</div>
+</div>
+</fieldset>
+<fieldset>
+<legend>B. Permanent Address</legend>
+<div class="two-col">
+<div class="field">
+<label for="division">Division *</label>
+<select id="division" name="division" required>
+<option value="">Select Division</option>
+<option>Barishal</option>
+<option>Chattogram</option>
+<option>Dhaka</option>
+<option>Khulna</option>
+<option>Mymensingh</option>
+<option>Rajshahi</option>
+<option>Rangpur</option>
+<option>Sylhet</option>
+</select>
+</div>
+<div class="field">
+<label for="distance">Distance from RUET (km) *</label>
+<input type="number" id="distance" name="distance" min="0" max="1000" step="0.1" required>
+</div>
+<div class="field full-width">
+<label for="address">Permanent Address *</label>
+<textarea id="address" name="address" maxlength="250" required></textarea>
+</div>
+</div>
+</fieldset>
+<fieldset>
+<legend>C. Academic Results</legend>
+<table>
+<caption>Academic Record</caption>
+<colgroup>
+<col style="width:20%">
+<col style="width:36%">
+<col style="width:22%">
+<col style="width:22%">
+</colgroup>
+<thead>
+<tr><th>Examination</th><th>Board / Institution</th><th>Passing Year</th><th>GPA / CGPA</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>SSC</td>
+<td><input type="text" name="ssc_board" aria-label="SSC Board" required></td>
+<td><input type="number" name="ssc_year" aria-label="SSC Passing Year" min="2000" max="2026" required></td>
+<td><input type="number" name="ssc_gpa" aria-label="SSC GPA" min="0" max="5" step="0.01" required></td>
+</tr>
+<tr>
+<td>HSC</td>
+<td><input type="text" name="hsc_board" aria-label="HSC Board" required></td>
+<td><input type="number" name="hsc_year" aria-label="HSC Passing Year" min="2000" max="2026" required></td>
+<td><input type="number" name="hsc_gpa" aria-label="HSC GPA" min="0" max="5" step="0.01" required></td>
+</tr>
+<tr>
+<td>B.Sc. (So Far)</td>
+<td><input type="text" name="bsc_institution" aria-label="BSc Institution" required></td>
+<td><input type="number" name="bsc_year" aria-label="BSc Passing Year" min="2020" max="2035" required></td>
+<td><input type="number" name="bsc_cgpa" aria-label="BSc CGPA" min="0" max="4" step="0.01" required></td>
+</tr>
+</tbody>
+</table>
+</fieldset>
+<fieldset>
+<legend>D. Hall Preference</legend>
+<div class="field">
+<b>Preferred Hall *</b>
+<div class="hall-options">
+<label><input type="radio" name="hall" value="Shahid President Ziaur Rahman Hall" required>Shahid President Ziaur Rahman Hall</label>
+<label><input type="radio" name="hall" value="Shahid Lt. Selim Hall">Shahid Lt. Selim Hall</label>
+<label><input type="radio" name="hall" value="Sher-e-Bangla A K Fazlul Huq Hall">Sher-e-Bangla A. K. Fazlul Huq Hall</label>
+<label><input type="radio" name="hall" value="Shahid Abdul Hamid Hall">Shahid Abdul Hamid Hall</label>
+<label><input type="radio" name="hall" value="Shahid Shahidul Islam Hall">Shahid Shahidul Islam Hall</label>
+<label><input type="radio" name="hall" value="Tin Shed Hall Extension">Tin Shed Hall Extension</label>
+<label><input type="radio" name="hall" value="Male Hall-1">Male Hall-1</label>
+<label><input type="radio" name="hall" value="Male Hall-2">Male Hall-2</label>
+<label><input type="radio" name="hall" value="Male Hall-3">Male Hall-3</label>
+<label><input type="radio" name="hall" value="Female Hall-1">Female Hall-1</label>
+<label><input type="radio" name="hall" value="Female Hall-2">Female Hall-2</label>
+</div>
+</div>
+<div class="field">
+<b>Facilities Needed</b>
+<div class="options">
+<label><input type="checkbox" name="facilities" value="Internet">Internet</label>
+<label><input type="checkbox" name="facilities" value="Reading Room">Reading Room</label>
+<label><input type="checkbox" name="facilities" value="Dining">Dining</label>
+<label><input type="checkbox" name="facilities" value="Laundry">Laundry</label>
+<label><input type="checkbox" name="facilities" value="Prayer Room">Prayer Room</label>
+</div>
+</div>
+<div class="field">
+<label for="movein">Preferred Move-in Date *</label>
+<input type="date" id="movein" name="movein" required>
+</div>
+<div class="field">
+<label for="reason">Reason for Applying *</label>
+<textarea id="reason" name="reason" minlength="20" required></textarea>
+</div>
+</fieldset>
+<fieldset>
+<legend>Declaration</legend>
+<div class="declaration">
+<label><input type="checkbox" name="declaration" value="accepted" required> I hereby declare that all the information provided in this application is true and correct to the best of my knowledge.</label>
+</div>
+</fieldset>
+<div class="buttons">
+<input type="submit" value="Submit Application">
+<input type="reset" value="Clear Form">
+</div>
+<div class="note">
+<b>Note:</b> All fields marked with (*) are required. Please upload an already stamped passport-size photograph.
+</div>
+<div class="office-use">
+<h4>For Office Use Only</h4>
+<div class="office-grid">
+<div>Application No.</div>
+<div>Seat / Room No.</div>
+<div>Allotment Date</div>
+<div>Provost / Hall Office Signature</div>
+</div>
+</div>
+</form>
+</div>
+</body>
+</html>
